@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈友良 · 专业简历（产品设计·内容润色）</title>
+    <!-- 现代字体：Inter + 思源宋体点缀，增加大气感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e7ecf2;
+            font-family: "Inter", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 24px;
+            color: #1a2639;
+        }
+
+        /* 主卡片：大气留白，干净微光 */
+        .resume-card {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 35px 70px -20px rgba(0, 30, 50, 0.2), 0 10px 25px -10px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 1fr 2.1fr;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* 左侧栏 — 鼠尾草灰绿，新颖干净 */
+        .sidebar {
+            background: #f4f7f5;
+            padding: 42px 32px;
+            border-right: none;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        /* 右侧主内容 */
+        .main-content {
+            background: white;
+            padding: 42px 48px;
+        }
+
+        /* 姓名区域 */
+        .name-section {
+            margin-bottom: 12px;
+        }
+        .name-section h1 {
+            font-family: "Source Serif 4", serif;
+            font-size: 3.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #1b2f44;
+            margin: 0 0 8px 0;
+        }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .chip {
+            background: #e2e9e4;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1f3a4c;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .chip i {
+            font-size: 0.9rem;
+            color: #587b7c;
+        }
+
+        /* 模块标题 */
+        .section-title {
+            font-family: "Inter", sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #3f6572;
+            margin-bottom: 24px;
+            border-bottom: 1.5px solid #cbd7d4;
+            padding-bottom: 8px;
+        }
+        .sidebar .section-title {
+            color: #3f6572;
+            border-bottom-color: #bfd0cb;
+        }
+
+        /* 联系方式列表 */
+        .info-list {
+            list-style: none;
+            margin-top: 8px;
+        }
+        .info-list li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1rem;
+            margin-bottom: 18px;
+            color: #253c4a;
+            font-weight: 400;
+        }
+        .info-list li i {
+            width: 24px;
+            color: #62807e;
+            font-size: 1.25rem;
+        }
+
+        /* 标签组 */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .tag {
+            background: #dee9e6;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e3845;
+            transition: 0.1s;
+            border: 1px solid #ffffffa0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+        .tag i {
+            margin-right: 6px;
+            color: #50716f;
+        }
+        .tag-outline {
+            background: transparent;
+            border: 1.5px solid #97b1af;
+            color: #264653;
+        }
+
+        /* 工作经历卡片 */
+        .exp-item {
+            margin-bottom: 44px;
+        }
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+        .exp-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e3b47;
+            letter-spacing: -0.01em;
+            font-family: "Source Serif 4", serif;
+        }
+        .exp-header .company {
+            font-weight: 500;
+            color: #55807c;
+            background: #edf3f1;
+            padding: 4px 16px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+        }
+        .exp-date {
+            font-size: 0.9rem;
+            background: #e3edeb;
+            padding: 5px 18px;
+            border-radius: 60px;
+            color: #2b5557;
+            font-weight: 500;
+            display: inline-block;
+            margin: 8px 0 14px 0;
+            letter-spacing: 0.2px;
+        }
+        .exp-desc {
+            list-style: none;
+            margin-top: 8px;
+        }
+        .exp-desc li {
+            font-size: 0.98rem;
+            line-height: 1.7;
+            margin-bottom: 14px;
+            padding-left: 26px;
+            position: relative;
+            color: #2c404f;
+        }
+        .exp-desc li::before {
+            content: "—";
+            position: absolute;
+            left: 4px;
+            color: #779e9b;
+            font-weight: 400;
+            font-size: 1.2rem;
+        }
+
+        /* 教育区域 — 无时间显示 */
+        .edu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 12px;
+        }
+        .edu-item {
+            background: #f2f8f6;
+            border-radius: 36px;
+            padding: 18px 26px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            border: 1px solid #e0edea;
+        }
+        .edu-left h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #1f4350;
+        }
+        .edu-left p {
+            color: #547575;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+        /* 完全移除时间显示 */
+        .edu-date {
+            display: none;
+        }
+
+        /* 个人优势概要 */
+        .profile-summary {
+            background: #ffffffcf;
+            border-radius: 36px;
+            padding: 26px 22px;
+            border: 1px solid #e1f0eb;
+            backdrop-filter: blur(2px);
+        }
+        .profile-summary p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #1f3a48;
+            font-weight: 400;
+        }
+        .skill-highlight {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, #cbd9d6, transparent);
+            margin: 22px 0;
+        }
+
+        /* 证书展示 */
+        .certs {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .cert-item {
+            background: #e2efeb;
+            border-radius: 60px;
+            padding: 10px 22px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1b4b51;
+            border: 1px solid #bdd6d2;
+        }
+        .cert-item i {
+            color: #56817e;
+            font-size: 1.2rem;
+        }
+
+        /* 右侧核心专长卡片 */
+        .core-skills {
+            margin-top: 40px;
+            background: #f1f9f6;
+            border-radius: 40px;
+            padding: 28px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 800px) {
+            .resume-card {
+                grid-template-columns: 1fr;
+                border-radius: 36px;
+            }
+        }
+        @media (max-width: 500px) {
+            .main-content { padding: 32px 24px; }
+            .sidebar { padding: 32px 24px; }
+            .name-section h1 { font-size: 2.8rem; }
+        }
+
+        .subtle-note {
+            font-size: 0.8rem;
+            color: #7a9e9a;
+            letter-spacing: 0.3px;
+            margin-top: 20px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+<div class="resume-card">
+    <!-- 左侧栏 -->
+    <div class="sidebar">
+        <div class="name-section">
+            <h1>陈友良</h1>
+            <div class="badge-row">
+                <span class="chip"><i class="fas fa-mars"></i> 男 · 34岁</span>
+                <span class="chip"><i class="fas fa-briefcase"></i> 12年经验</span>
+                <span class="chip"><i class="fas fa-map-pin"></i> 厦门</span>
+            </div>
+        </div>
+
+        <!-- 联系方式 -->
+        <div>
+            <div class="section-title"><i class="fas fa-address-card" style="margin-right: 10px;"></i> 联系</div>
+            <ul class="info-list">
+                <li><i class="fas fa-phone-alt"></i> <span>182 5912 9480</span></li>
+                <li><i class="fas fa-envelope"></i> <span>jiehag@163.com</span></li>
+                <li><i class="fas fa-map-marker-alt"></i> <span>福州 · 厦门</span></li>
+            </ul>
+        </div>
+
+        <!-- 专业概要（润色后） -->
+        <div class="profile-summary">
+            <p style="font-weight: 500; margin-bottom: 10px;">⚡ 复合型技术管理人才</p>
+            <p style="font-size: 0.95rem;">电气自动化专业背景，兼具产品设计思维。擅长将技术逻辑与管理实践相结合，在项目全周期管控、数据分析、成本优化及跨团队协作方面积累丰富经验。持有高级维修电工认证，熟悉招投标全流程。</p>
+            <div class="skill-highlight">
+                <span class="tag"><i class="fas fa-pencil-ruler"></i> CAD制图</span>
+                <span class="tag"><i class="fas fa-database"></i> 数据爬虫</span>
+                <span class="tag"><i class="fas fa-chart-line"></i> 运营管理</span>
+                <span class="tag"><i class="fas fa-file-signature"></i> 标书专家</span>
+            </div>
+        </div>
+
+        <!-- 资格证书 -->
+        <div>
+            <div class="section-title"><i class="fas fa-certificate"></i> 资格认证</div>
+            <div class="certs">
+                <div class="cert-item"><i class="fas fa-bolt"></i> 高级维修电工 三级</div>
+                <div class="cert-item"><i class="fas fa-tools"></i> 维修电工 四级</div>
+            </div>
+        </div>
+
+        <!-- 左侧教育简览（已更新为产品设计） -->
+        <div>
+            <div class="section-title"><i class="fas fa-graduation-cap"></i> 教育简览</div>
+            <div style="background: #e0ede8; border-radius: 28px; padding: 18px;">
+                <p style="font-weight: 500; color: #1f4a53;">厦门理工学院 · 本科 产品设计</p>
+                <p style="font-size: 0.9rem; color: #3f6b68;">福建技师学院 / 嘉兴学院 (电气/机电)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右侧主要内容（润色后） -->
+    <div class="main-content">
+        <!-- 求职意向 -->
+        <div style="background: #f0f7f5; border-radius: 80px; padding: 16px 28px; margin-bottom: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+            <span><i class="fas fa-compass" style="color:#56817e;"></i> <strong>求职意向：</strong>技术管理 / 项目经理 · 厦门</span>
+            <span><i class="fas fa-calendar-check"></i> 即时到岗</span>
+            <span><i class="fas fa-tasks"></i> 项目全周期 · 运营优化 · 数据分析</span>
+        </div>
+
+        <!-- 工作经历（润色后更精炼） -->
+        <div>
+            <div class="section-title"><i class="fas fa-briefcase"></i> 工作经历</div>
+
+            <!-- 福建食悦 · 项目经理 -->
+            <div class="exp-item">
+                <div class="exp-header">
+                    <h3>项目经理</h3>
+                    <span class="company">福建食悦集团</span>
+                </div>
+                <div class="exp-date"><i class="far fa-calendar-alt" style="margin-right: 6px;"></i>2021.03 – 至今</div>
+                <ul class="exp-desc">
+                    <li><strong>项目全周期管控</strong> – 统筹餐厅项目从立项到交付全流程，包含市场定位、预算编制、进度监控及验收评估，确保按时按质交付。</li>
+                    <li><strong>跨团队协作</strong> – 协调内外部资源（供应商、设计师、设备商），保障信息通畅与多方配合，推动项目高效落地。</li>
+                    <li><strong>成本与供应链优化</strong> – 制定项目预算，严格管控开支；优化采购流程，通过供应商谈判平衡成本、质量与交期。</li>
+                </ul>
+            </div>
+
+            <!-- 福州兰明餐饮 · 餐厅经理（润色） -->
+            <div class="exp-item">
+                <div class="exp-header">
+                    <h3>餐厅经理</h3>
+                    <span class="company">福州兰明餐饮管理</span>
+                </div>
+                <div class="exp-date"><i class="far fa-calendar-alt" style="margin-right: 6px;"></i>2014.06 – 2021.02</div>
+                <ul class="exp-desc">
+                    <li><strong>运营管理</strong> – 全面负责餐厅日常运营，优化服务流程与菜品结构，持续提升顾客满意度及营收。</li>
+                    <li><strong>成本控制</strong> – 精细化核算人力、物资及财务资源，有效降低运营成本，实现利润增长。</li>
+                    <li><strong>食安与风控</strong> – 严格执行《食品卫生法》及“五·四制”，建立完善防控体系，任职期间0事故。</li>
+                    <li><strong>团队建设</strong> – 组织员工培训与绩效考核，提升团队执行力与凝聚力。</li>
+                    <li><strong>设备与现场管理</strong> – 优化服务窗口及工时安排，减少顾客等待；落实设备维护，延长使用寿命。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 教育背景（右侧完整版，已更新为产品设计，无时间） -->
+        <div style="margin-top: 30px;">
+            <div class="section-title"><i class="fas fa-university"></i> 教育背景</div>
+            <div class="edu-grid">
+                <div class="edu-item">
+                    <div class="edu-left">
+                        <h4>厦门理工学院</h4>
+                        <p>产品设计 · 本科</p>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-left">
+                        <h4>嘉兴学院</h4>
+                        <p>机电一体化技术 · 大专</p>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-left">
+                        <h4>福建技师学院</h4>
+                        <p>电气自动化设备安装与维修 · 大专</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 核心专长（润色后标签更专业） -->
+        <div class="core-skills">
+            <div style="display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: center;">
+                <span style="font-weight: 600; color: #2b6262;"><i class="fas fa-crown" style="margin-right: 6px;"></i>核心能力</span>
+                <span class="tag"><i class="fa-regular fa-file-lines"></i> 标书策划/招投标</span>
+                <span class="tag"><i class="fas fa-chart-pie"></i> 大数据爬虫分析</span>
+                <span class="tag"><i class="fas fa-people-arrows"></i> 运营流程优化</span>
+                <span class="tag"><i class="fas fa-cad"></i> CAD制图</span>
+                <span class="tag"><i class="fas fa-file-excel"></i> 高级办公软件</span>
+                <span class="tag tag-outline"><i class="fas fa-plug"></i> 高级维修电工三级</span>
+                <span class="tag tag-outline"><i class="fas fa-wrench"></i> 维修电工四级</span>
+            </div>
+            <!-- 第二行软性技能 -->
+            <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-top: 24px; color: #2e5d5b;">
+                <span><i class="fas fa-check-circle" style="color: #57807d;"></i> 大数据信息爬虫</span>
+                <span><i class="fas fa-check-circle" style="color: #57807d;"></i> 成本精细核算</span>
+                <span><i class="fas fa-check-circle" style="color: #57807d;"></i> 设备维护管理</span>
+                <span><i class="fas fa-check-circle" style="color: #57807d;"></i> 食品卫生防控</span>
+                <span><i class="fas fa-check-circle" style="color: #57807d;"></i> 项目招投标策划</span>
+            </div>
+        </div>
+
+        <!-- 办公事项小注脚 -->
+        <div class="subtle-note">
+            <i class="fa-regular fa-note-sticky"></i> 标书制作 · 办公事项整理 · 数据汇报
+        </div>
+    </div>
+</div>
+<!-- 底部已完全删除多余文字，只留必要的空白 -->
+<div style="text-align: center; margin-top: 0px; font-size: 0rem;"></div>
+</body>
+</html>
